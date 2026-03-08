@@ -14,6 +14,18 @@ $ErrorActionPreference = 'Stop'
 
 $repoBase = 'https://raw.githubusercontent.com/billfasoli/windowsboxsetup/main'
 
+# -- Windows Terminal --
+Write-Host '==> Checking for Windows Terminal...' -ForegroundColor Cyan
+$wtInstalled = Get-AppxPackage -Name Microsoft.WindowsTerminal -ErrorAction SilentlyContinue
+if (-not $wtInstalled) {
+    winget install --id Microsoft.WindowsTerminal -e --accept-source-agreements --accept-package-agreements
+    Write-Host '    Windows Terminal installed.' -ForegroundColor Green
+}
+else {
+    Write-Host '    Windows Terminal already installed, skipping.' -ForegroundColor DarkGray
+}
+
+# -- Oh My Posh --
 Write-Host '==> Installing Oh My Posh...' -ForegroundColor Cyan
 if (-not (Get-Command oh-my-posh -ErrorAction SilentlyContinue)) {
     winget install --id JanDeDobbeleer.OhMyPosh -e --accept-source-agreements --accept-package-agreements
@@ -23,6 +35,24 @@ if (-not (Get-Command oh-my-posh -ErrorAction SilentlyContinue)) {
 }
 else {
     Write-Host '    Oh My Posh already installed, skipping.' -ForegroundColor DarkGray
+}
+
+# -- Nerd Font --
+Write-Host '==> Installing FuraMono Nerd Font...' -ForegroundColor Cyan
+$fontName = 'FuraMono Nerd Font'
+$installedFonts = (New-Object System.Drawing.Text.InstalledFontCollection).Families.Name
+if ($installedFonts -contains $fontName) {
+    Write-Host "    $fontName already installed, skipping." -ForegroundColor DarkGray
+}
+else {
+    $fontUrl = "$repoBase/FuraMono%20Regular%20Nerd%20Font%20Complete.otf"
+    $fontTmp = Join-Path $env:TEMP 'FuraMono Regular Nerd Font Complete.otf'
+    Invoke-WebRequest -Uri $fontUrl -OutFile $fontTmp -UseBasicParsing
+
+    $fontsFolder = (New-Object -ComObject Shell.Application).Namespace(0x14)
+    $fontsFolder.CopyHere($fontTmp, 0x10)
+    Remove-Item $fontTmp -Force -ErrorAction SilentlyContinue
+    Write-Host "    $fontName installed." -ForegroundColor Green
 }
 
 # -- Oh My Posh theme --
@@ -66,4 +96,3 @@ else {
 
 Write-Host ''
 Write-Host 'Done! Restart PowerShell to activate the new configuration.' -ForegroundColor Cyan
-Write-Host 'For best results, use a Nerd Font in your terminal (e.g. FiraMono Nerd Font).' -ForegroundColor DarkGray
