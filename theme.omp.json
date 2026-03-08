@@ -1,0 +1,91 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "#57C7FF",
+          "style": "plain",
+          "template": "{{ .UserName }}",
+          "type": "session"
+        },
+        {
+          "foreground": "#808080",
+          "style": "plain",
+          "template": "@",
+          "type": "text"
+        },
+        {
+          "foreground": "#00FF33",
+          "style": "plain",
+          "template": "{{ .HostName }}",
+          "type": "session"
+        },
+        {
+          "foreground": "#808080",
+          "style": "plain",
+          "template": " ",
+          "type": "text"
+        },
+        {
+          "foreground": "#57C7FF",
+          "style": "plain",
+          "template": "{{ .Path }}",
+          "type": "path",
+          "properties": {
+            "style": "agnoster_short",
+            "home_icon": "~"
+          }
+        },
+        {
+          "foreground": "#808080",
+          "style": "plain",
+          "template": " {{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} *{{ end }}",
+          "type": "git",
+          "properties": {
+            "branch_icon": "",
+            "fetch_status": true
+          }
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "right",
+      "segments": [
+        {
+          "foreground": "#F3F99D",
+          "style": "plain",
+          "template": "{{ .FormattedMs }}",
+          "type": "executiontime",
+          "properties": {
+            "threshold": 5000
+          }
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "foreground": "#FF6AC1",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#FF5C57{{ end }}"
+          ],
+          "style": "plain",
+          "template": "❯ ",
+          "type": "status",
+          "properties": {
+            "always_enabled": true
+          }
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "version": 2
+}
